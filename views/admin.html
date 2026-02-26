@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+<script>
+async function loadApplications(){
+    const res = await fetch('/api/applications');
+    const data = await res.json();
+    const table = document.getElementById('apps');
+    table.innerHTML = data.map(app => 
+        `<tr>
+            <td>${app.id}</td>
+            <td>${app.name}</td>
+            <td>${app.email}</td>
+            <td>
+                <a href="/uploads/${app.resume}" target="_blank">View Resume</a></td>
+        </tr>`).join('');
+}
+window.onload = loadApplications;
+</script>
+</head>
+<body>
+<h1>Admin Dashboard</h1>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Resume</th>
+        </tr>
+    </thead>
+    <tbody id="apps"></tbody>
+</table>
+</body>
+</html>
